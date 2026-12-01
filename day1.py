@@ -9,3 +9,11 @@ nums = list(map(int, INPUT))
 
 def partone():
     return prod([x for x, _ in Counter(nums).most_common(3)])
+
+
+def parttwo():
+    return prod([x for x, _ in Counter(nums).most_common()[::-1][:3]])
+
+
+print(partone())
+print(parttwo())
