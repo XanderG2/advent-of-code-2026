@@ -37,13 +37,25 @@ def valid(barcode: str, n: int) -> bool:
     return True
 
 
-total = 0
+def partone():
+    total = 0
 
-for barcode in BARCODES:
+    for barcode in BARCODES:
+        for n in range(1, len(barcode) + 1):
+            if valid(barcode, n):
+                # WE DONT NEED TO KNOW THE ACTUAL SEQUENCE OMG
+                total += n
+                break
+
+    return total
+
+
+def parttwo():
+    barcode = "".join(BARCODES)
     for n in range(1, len(barcode) + 1):
         if valid(barcode, n):
-            # WE DONT NEED TO KNOW THE ACTUAL SEQUENCE OMG
-            total += n
-            break
+            return n
 
-print(total)
+
+print(partone())
+print(parttwo())
