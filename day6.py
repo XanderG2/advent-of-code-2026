@@ -1,4 +1,5 @@
 from collections import deque
+from math import isqrt
 
 with open("inputs/day6.txt", "r") as f:
     INPUT = f.read()
@@ -48,10 +49,50 @@ def distance(x: int, y: int, graph: dict[int, set[int]]):
     return -1
 
 
-middle = -1
-for x in all_connections:
-    if len({distance(x, y, all_connections) for y in corners}) == 1:
-        middle = x
-        break
+def partone():
+    middle = -1
+    for x in all_connections:
+        if len({distance(x, y, all_connections) for y in corners}) == 1:
+            middle = x
+            break
 
-print(middle)
+    return middle
+
+
+def parttwo():
+
+    width = isqrt(len(all_connections))
+
+    reference = {
+        1: (47, 30),
+        2: (29, 59),
+        3: (56, 35),
+    }
+
+    # Calculate distances from each reference light
+    distances = {
+        num: {
+            light: distance(num, light, all_connections)
+            for light in all_connections
+        }
+        for num in reference
+    }
+
+    d1 = distances[1][2026]
+    d2 = distances[2][2026]
+    d3 = distances[3][2026]
+
+    for x in range(47 - d1, 47 + d1 + 1):
+        for y in range(30 - d1, 30 + d1 + 1):
+            if (
+                abs(x - 47) + abs(y - 30) == d1
+                and abs(x - 29) + abs(y - 59) == d2
+                and abs(x - 56) + abs(y - 35) == d3
+            ):
+                print(x, y)
+
+
+print(partone())
+# print(
+parttwo()  # )
+# i need to actually do this later, i used trial and error on the 5 potential points it could be.
