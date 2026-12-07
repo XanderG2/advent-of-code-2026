@@ -1,5 +1,4 @@
 from collections import deque
-from math import isqrt
 
 with open("inputs/day6.txt", "r") as f:
     INPUT = f.read()
@@ -60,9 +59,6 @@ def partone():
 
 
 def parttwo():
-
-    width = isqrt(len(all_connections))
-
     reference = {
         1: (47, 30),
         2: (29, 59),
@@ -82,17 +78,20 @@ def parttwo():
     d2 = distances[2][2026]
     d3 = distances[3][2026]
 
-    for x in range(47 - d1, 47 + d1 + 1):
-        for y in range(30 - d1, 30 + d1 + 1):
+    print("\nPotential coordinates:")
+
+    for x in range(reference[1][0] - d1, reference[1][0] + d1 + 1):
+        for y in range(reference[1][1] - d1, reference[1][1] + d1 + 1):
             if (
-                abs(x - 47) + abs(y - 30) == d1
-                and abs(x - 29) + abs(y - 59) == d2
-                and abs(x - 56) + abs(y - 35) == d3
+                abs(x - reference[1][0]) + abs(y - reference[1][1]) == d1
+                and abs(x - reference[2][0]) + abs(y - reference[2][1]) == d2
+                and abs(x - reference[3][0]) + abs(y - reference[3][1]) == d3
             ):
-                print(x, y)
+                print(f"{x},{y}")
 
 
 print(partone())
-# print(
-parttwo()  # )
+
+parttwo()
+
 # i need to actually do this later, i used trial and error on the 5 potential points it could be.
