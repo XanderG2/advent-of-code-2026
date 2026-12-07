@@ -20,16 +20,12 @@ for num, connection in connections.items():
         else:
             all_connections[connect] = {num}
 
-print(all_connections)
-
 # Connections   Possible positions
 # 2	            Corner
 # 3	            Edge
 # 4	            Interior
 
 corners = [x for x, y in all_connections.items() if len(y) == 2]
-
-print(corners)
 
 
 def distance(x: int, y: int, graph: dict[int, set[int]]):
